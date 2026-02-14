@@ -1,17 +1,10 @@
-from browser import BrowserController
+from agent import BrowserAgent
 
 
 def main():
-    browser = BrowserController(headless=False)
-    browser.start()
-
-    browser.open_url("https://news.ycombinator.com")
-    text = browser.extract_text("body")
-
-    print("\n===== PAGE CONTENT SNIPPET =====\n")
-    print(text[:1000])  # print first 1000 characters
-
-    browser.close()
+    user_task = input("Enter task: ")
+    agent = BrowserAgent()
+    agent.run(user_task)
 
 
 if __name__ == "__main__":
