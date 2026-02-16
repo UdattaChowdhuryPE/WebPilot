@@ -46,21 +46,22 @@ class BrowserAgent:
 
             # If model wants to call a tool
             if message.tool_calls:
-                tool_call = message.tool_calls[0]
-                tool_name = tool_call.function.name
-                arguments = json.loads(tool_call.function.arguments)
-
-                print(f"Tool called: {tool_name}")
-                print(f"Arguments: {arguments}")
-
-                result = self.execute_tool(tool_name, arguments)
-
                 messages.append(message)
-                messages.append({
-                    "role": "tool",
-                    "tool_call_id": tool_call.id,
-                    "content": result
-                })
+
+                for tool_call in message.tool_calls:
+                    tool_name = tool_call.function.name
+                    arguments = json.loads(tool_call.function.arguments)
+
+                    print(f"Tool called: {tool_name}")
+                    print(f"Arguments: {arguments}")
+
+                    result = self.execute_tool(tool_name, arguments)
+
+                    messages.append({
+                        "role": "tool",
+                        "tool_call_id": tool_call.id,
+                        "content": str(result)
+                    })
 
             else:
                 print("\nFinal Answer:\n")
@@ -84,7 +85,7 @@ class BrowserAgent:
 
         elif tool_name == "extract_text":
             text = self.browser.extract_text(arguments["selector"])
-            return text[:2000]
+            return text[:10000]
 
         elif tool_name == "get_page_state":
             return self.browser.get_page_affordances()
