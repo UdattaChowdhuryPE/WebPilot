@@ -99,7 +99,7 @@ OPENAI_API_KEY=your_api_key_here
 Make sure .env is listed in .gitignore.
 ```
 
-## ⚙️ Running the agent
+## 💨 Running the agent
 
 ```bash
 uv run python WebPilot/main.py
