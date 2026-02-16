@@ -36,3 +36,64 @@ class BrowserController:
         self.browser.close()
         self.playwright.stop()
         print("Browser closed.")
+
+def get_page_affordances(self, limit: int = 15) -> str:
+    """
+    Returns a structured summary of visible interactive elements.
+    """
+
+    elements = []
+    page = self.page
+
+    # ---- LINKS ----
+    links = page.locator("a")
+    link_count = links.count()
+
+    for i in range(min(link_count, limit)):
+        link = links.nth(i)
+        if link.is_visible():
+            text = link.text_content()
+            href = link.get_attribute("href")
+
+            if text:
+                text = text.strip()
+                if text and href and href != "#":
+                    elements.append(
+                        f"[LINK] Text: '{text}' | Selector: a:nth-of-type({i+1})"
+                    )
+
+    # ---- BUTTONS ----
+    buttons = page.locator("button")
+    button_count = buttons.count()
+
+    for i in range(min(button_count, limit)):
+        button = buttons.nth(i)
+        if button.is_visible():
+            text = button.text_content()
+            if text:
+                text = text.strip()
+                if text:
+                    elements.append(
+                        f"[BUTTON] Text: '{text}' | Selector: button:nth-of-type({i+1})"
+                    )
+
+    # ---- INPUTS ----
+    inputs = page.locator("input")
+    input_count = inputs.count()
+
+    for i in range(min(input_count, limit)):
+        input_el = inputs.nth(i)
+        if input_el.is_visible():
+            input_type = input_el.get_attribute("type")
+            placeholder = input_el.get_attribute("placeholder")
+
+            elements.append(
+                f"[INPUT type={input_type}] Placeholder: '{placeholder}' | Selector: input:nth-of-type({i+1})"
+            )
+
+    summary = "\n".join(elements)
+
+    return (
+        f"\nCurrent URL: {page.url}\n\n"
+        f"Visible Interactive Elements:\n{summary}\n"
+    )

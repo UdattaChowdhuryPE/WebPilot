@@ -55,5 +55,17 @@ TOOL_DEFINITIONS = [
                 "required": ["selector"]
             }
         }
+    },
+    {
+    "type": "function",
+    "function": {
+        "name": "get_page_state",
+        "description": "Get current page URL and visible interactive elements.",
+        "parameters": {
+            "type": "object",
+            "properties": {},
+        }
     }
+}
+
 ]

@@ -20,11 +20,14 @@ class BrowserAgent:
             {
                 "role": "system",
                 "content": (
-                    "You are a web automation agent. "
-                    "You can only use the provided tools to interact with the browser. "
-                    "Think step-by-step. "
+                    "You are a web automation agent.\n"
+                    "You must use the provided tools to interact with the browser.\n"
+                    "After opening a page or performing an action, call get_page_state "
+                    "to understand available interactive elements before deciding next step.\n"
+                    "Think step-by-step.\n"
                     "Stop when the task is complete."
                 )
+
             },
             {"role": "user", "content": user_task}
         ]
@@ -81,7 +84,10 @@ class BrowserAgent:
 
         elif tool_name == "extract_text":
             text = self.browser.extract_text(arguments["selector"])
-            return text[:3000]
+            return text[:2000]
+
+        elif tool_name == "get_page_state":
+            return self.browser.get_page_affordances()
 
         else:
             return "Unknown tool."
